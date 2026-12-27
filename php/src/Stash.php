@@ -20,7 +20,7 @@ final class Stash
     {
         $ch = curl_init(self::BASE_URL . $path);
         curl_setopt_array($ch, [
-            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_RETURNTRANSFER => true, CURLOPT_FOLLOWLOCATION => true, CURLOPT_MAXREDIRS => 5,
             CURLOPT_TIMEOUT => 180,
             CURLOPT_HTTPHEADER => $headers,
             CURLOPT_USERAGENT => 'stashcc-php/1.0',
@@ -110,7 +110,7 @@ final class Stash
     public static function download(string $id): string
     {
         $ch = curl_init(self::BASE_URL . '/f/' . rawurlencode($id) . '?raw=1');
-        curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 180, CURLOPT_USERAGENT => 'stashcc-php/1.0']);
+        curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_FOLLOWLOCATION => true, CURLOPT_MAXREDIRS => 5, CURLOPT_TIMEOUT => 180, CURLOPT_USERAGENT => 'stashcc-php/1.0']);
         $raw = curl_exec($ch);
         $status = curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
         curl_close($ch);

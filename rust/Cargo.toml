@@ -10,6 +10,6 @@ keywords = ["file-sharing", "file-upload", "upload", "cdn", "stash"]
 categories = ["api-bindings", "web-programming::http-client"]
 
 [dependencies]
-ureq = { version = "2", features = ["json", "multipart"] }
+ureq = { version = "2", features = ["json"] }
 serde_json = "1"
 sha2 = "0.10"

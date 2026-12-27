@@ -58,6 +58,7 @@ public final class Stash {
     private static final SecureRandom RANDOM = new SecureRandom();
     private static final HttpClient CLIENT = HttpClient.newBuilder()
             .connectTimeout(Duration.ofSeconds(30))
+            .followRedirects(HttpClient.Redirect.NORMAL)
             .build();
 
     private Stash() {

@@ -103,7 +103,13 @@ module Stashcc
     # Unduh file berdasarkan id; sekalian ditulis ke dest bila diisi.
     def download(id, dest: nil)
       uri = URI("#{BASE_URL}/f/#{URI.encode_www_form_component(id.to_s)}?raw=1")
-      response = http_request(uri, Net::HTTP::Get.new(uri))
+      response = nil
+      6.times do
+        response = http_request(uri, Net::HTTP::Get.new(uri))
+        break unless response.is_a?(Net::HTTPRedirection) && response["location"]
+
+        uri = URI.join(uri.to_s, response["location"])
+      end
       unless response.is_a?(Net::HTTPSuccess)
         raise Error.new("stash download failed: #{response.code}", response.code.to_i)
       end

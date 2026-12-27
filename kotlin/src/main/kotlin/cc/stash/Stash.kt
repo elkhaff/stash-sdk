@@ -56,6 +56,7 @@ object Stash {
     private val random = SecureRandom()
     private val client: HttpClient = HttpClient.newBuilder()
         .connectTimeout(Duration.ofSeconds(30))
+        .followRedirects(HttpClient.Redirect.NORMAL)
         .build()
 
     private class Multipart(val body: ByteArray, val contentType: String)

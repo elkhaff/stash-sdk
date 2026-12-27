@@ -20,4 +20,9 @@
     <PackageTags>stash;file-sharing;upload;stashcc</PackageTags>
   </PropertyGroup>
 
+  <ItemGroup>
+    <Compile Remove="smoke/**/*.cs" />
+    <None Remove="smoke/**/*" />
+  </ItemGroup>
+
 </Project>
