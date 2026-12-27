@@ -6,14 +6,20 @@ Elixir client for [stash.cc.cd](https://stash.cc.cd) — free anonymous file sha
 
 ## Install
 
-Not published to Hex yet — use it as a git dependency:
+From [Hex.pm](https://hex.pm/packages/stashcc), add to your `mix.exs`:
 
 ```elixir
 defp deps do
   [
-    {:stashcc, git: "https://github.com/elkhaff/stash-sdk.git", sparse: "elixir"}
+    {:stashcc, "~> 1.0"}
   ]
 end
+```
+
+Or use it as a git dependency:
+
+```elixir
+{:stashcc, git: "https://github.com/elkhaff/stash-sdk.git", sparse: "elixir"}
 ```
 
 Requires Elixir `~> 1.17`. OTP 27 is recommended: on older OTP versions requests still work (a small built-in JSON encoder is used), but responses come back as raw JSON strings instead of decoded maps.

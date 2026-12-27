@@ -24,18 +24,18 @@ SDK resmi multi-bahasa untuk **[stash.cc.cd](https://stash.cc.cd)** — berbagi 
 | Bahasa | Folder | Install | Status |
 | --- | --- | --- | --- |
 | JavaScript (Node.js, Bun, browser) | [`javascript/`](javascript/) | `npm install stashcc` · `bun add stashcc` (juga GitHub Packages `@elkhaff/stashcc`) | ✅ Terbit di npm, smoke test lulus |
-| Python | [`python/`](python/) | Dari source (rilis PyPI menyusul) | ✅ Smoke test lulus |
+| Python | [`python/`](python/) | `pip install stashcc` (PyPI) | ✅ Smoke test lulus |
 | PHP | [`php/`](php/) | Dari source (rilis Packagist menyusul) | ✅ Smoke test lulus |
 | Go | [`go/`](go/) | `go get github.com/elkhaff/stash-sdk/go` | ✅ Smoke test lulus |
 | Rust | [`rust/`](rust/) | `cargo add stashcc` (crates.io) | ✅ Smoke test lulus |
 | Java | [`java/`](java/) | GitHub Packages (Maven) `cc.stash:stashcc:1.0.0` | ✅ Smoke test lulus |
 | Kotlin | [`kotlin/`](kotlin/) | GitHub Packages (Maven) `cc.stash:stashcc-kotlin:1.0.0` | ✅ Smoke test lulus |
 | C# | [`csharp/`](csharp/) | `dotnet add package stashcc` (NuGet, juga GitHub Packages) | ✅ Smoke test lulus |
-| Ruby | [`ruby/`](ruby/) | GitHub Packages gem `stashcc` (rilis RubyGems.org menyusul) | ✅ Smoke test lulus |
-| Dart | [`dart/`](dart/) | Dari source (rilis pub.dev menyusul) | ✅ Smoke test lulus |
+| Ruby | [`ruby/`](ruby/) | `gem install stashcc` (RubyGems.org, juga GitHub Packages) | ✅ Smoke test lulus |
+| Dart | [`dart/`](dart/) | `dart pub add stashcc` (pub.dev) | ✅ Smoke test lulus |
 | Swift | [`swift/`](swift/) | SwiftPM dari repo GitHub ini | ✅ Smoke test lulus |
 | C++ | [`cpp/`](cpp/) | Dari source (CMake / FetchContent) | ✅ Smoke test lulus |
-| Elixir | [`elixir/`](elixir/) | Git dependency (rilis Hex menyusul) | ✅ Smoke test lulus |
+| Elixir | [`elixir/`](elixir/) | Hex.pm `{:stashcc, "~> 1.0"}` | ✅ Smoke test lulus |
 <!-- smoke-status:end -->
 
 Setiap folder punya README sendiri berbahasa Inggris dulu, lalu Indonesia (`README.id.md`), berisi cara install, quick start, dan API lengkap bahasa itu.

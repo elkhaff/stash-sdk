@@ -6,7 +6,13 @@ Client Dart untuk [stash.cc.cd](https://stash.cc.cd) — berbagi file anonim gra
 
 ## Install
 
-Belum terbit ke pub.dev, jadi `dart pub add stashcc` belum bisa dipakai untuk sekarang. Pakai dependency Git ke repo ini (folder `dart/`):
+Dari [pub.dev](https://pub.dev/packages/stashcc):
+
+```bash
+dart pub add stashcc
+```
+
+Atau pakai dependency Git ke repo ini (folder `dart/`):
 
 ```yaml
 dependencies:

@@ -4,7 +4,15 @@ Client Ruby untuk [stash.cc.cd](https://stash.cc.cd) — berbagi file anonim gra
 
 ## Instalasi
 
-Terbit di GitHub Packages sebagai gem `stashcc` (rilis RubyGems.org menyusul). GitHub Packages butuh autentikasi token GitHub dengan `read:packages`:
+Dari [RubyGems.org](https://rubygems.org/gems/stashcc):
+
+```bash
+gem install stashcc
+```
+
+Atau di Gemfile: `gem "stashcc", "~> 1.0"`.
+
+Juga terbit di GitHub Packages sebagai gem `stashcc`. GitHub Packages butuh autentikasi token GitHub dengan `read:packages`:
 
 ```bash
 bundle config set --global https://rubygems.pkg.github.com/elkhaff USERNAME:TOKEN

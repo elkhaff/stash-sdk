@@ -6,7 +6,13 @@ Dart client for [stash.cc.cd](https://stash.cc.cd) — free anonymous file shari
 
 ## Install
 
-Not published to pub.dev yet, so `dart pub add stashcc` does not work for now. Use the Git dependency on this repository (the `dart/` folder) instead:
+From [pub.dev](https://pub.dev/packages/stashcc):
+
+```bash
+dart pub add stashcc
+```
+
+Or use the Git dependency on this repository (the `dart/` folder) instead:
 
 ```yaml
 dependencies:

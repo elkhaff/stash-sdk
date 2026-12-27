@@ -4,9 +4,13 @@
 
 Python client for [stash.cc.cd](https://stash.cc.cd), standard library only (no dependencies). Plain uploads; client-side password encryption is JavaScript-SDK only.
 
+From [PyPI](https://pypi.org/project/stashcc/):
+
 ```bash
 pip install stashcc
 ```
+
+Or from source: clone this repository and run `pip install ./python`.
 
 ```python
 import stashcc

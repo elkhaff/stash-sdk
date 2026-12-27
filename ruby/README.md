@@ -4,7 +4,15 @@ Ruby client for [stash.cc.cd](https://stash.cc.cd) — free anonymous file shari
 
 ## Install
 
-Published to GitHub Packages as the `stashcc` gem (RubyGems.org release pending). GitHub Packages requires authentication with a GitHub token that has `read:packages`:
+From [RubyGems.org](https://rubygems.org/gems/stashcc):
+
+```bash
+gem install stashcc
+```
+
+Or in a Gemfile: `gem "stashcc", "~> 1.0"`.
+
+Also published to GitHub Packages as the `stashcc` gem. GitHub Packages requires authentication with a GitHub token that has `read:packages`:
 
 ```bash
 bundle config set --global https://rubygems.pkg.github.com/elkhaff USERNAME:TOKEN

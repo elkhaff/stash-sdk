@@ -6,14 +6,20 @@ Klien Elixir untuk [stash.cc.cd](https://stash.cc.cd) — berbagi file anonim gr
 
 ## Install
 
-Belum terbit ke Hex — pakai sebagai git dependency:
+Dari [Hex.pm](https://hex.pm/packages/stashcc), tambahkan ke `mix.exs`:
 
 ```elixir
 defp deps do
   [
-    {:stashcc, git: "https://github.com/elkhaff/stash-sdk.git", sparse: "elixir"}
+    {:stashcc, "~> 1.0"}
   ]
 end
+```
+
+Atau pakai sebagai git dependency:
+
+```elixir
+{:stashcc, git: "https://github.com/elkhaff/stash-sdk.git", sparse: "elixir"}
 ```
 
 Butuh Elixir `~> 1.17`. OTP 27 disarankan: di OTP lebih lama request tetap jalan (encoder JSON kecil bawaan dipakai), tetapi respons dikembalikan sebagai string JSON mentah, bukan map hasil decode.

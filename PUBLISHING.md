@@ -1,6 +1,9 @@
 # Publishing stashcc ke registry lain / Publishing to other registries
 
-Status 2026-12-27: nama `stashcc` bebas di semua registry di bawah.
+Status 2026-12-28: `stashcc` 1.0.0 sudah terbit di PyPI, RubyGems.org,
+Hex.pm (2026-12-28) dan pub.dev (2026-12-27), selain npm 1.4.4,
+crates.io, NuGet, dan GitHub Packages yang terbit sebelumnya.
+Yang belum: Packagist (PHP, mentok monorepo) dan Maven Central.
 Semua workflow publish trigger-nya `workflow_dispatch` saja (manual dari
 tab Actions), versi diambil dari manifest tiap bahasa (semua 1.0.0).
 File workflow di `.github/workflows/` harus dibuat lewat GitHub web UI
@@ -10,23 +13,23 @@ File workflow di `.github/workflows/` harus dibuat lewat GitHub web UI
 
 | Registry | Bahasa | Akun yang Steven buat | Setelah akun ada |
 |---|---|---|---|
-| PyPI | Python | Akun PyPI + pending publisher | Full otomatis (trusted publishing, tanpa token) |
+| PyPI | Python | ✅ Terbit 1.0.0 (2026-12-28) | Full otomatis (trusted publishing, tanpa token) |
 | crates.io | Rust | Akun crates.io (login GitHub) + trusted publisher | Full otomatis (OIDC, token 30 menit) |
-| RubyGems | Ruby | Akun RubyGems + trusted publisher | Full otomatis (OIDC) |
+| RubyGems | Ruby | ✅ Terbit 1.0.0 (2026-12-28) | Full otomatis (OIDC) |
 | NuGet | C# | Akun nuget.org (Microsoft) + trusted publishing policy + var `NUGET_USER` | Full otomatis (OIDC) |
-| pub.dev | Dart | Akun Google + publish pertama manual / automated publishing | Otomatis setelah publish pertama |
-| Hex | Elixir | Akun hex.pm + API key → secret `HEX_API_KEY` | Otomatis pakai secret |
+| pub.dev | Dart | ✅ Terbit 1.0.0 (2026-12-27) | Automated publishing GitHub Actions aktif |
+| Hex | Elixir | ✅ Terbit 1.0.0 (2026-12-28) | Pakai secret `HEX_API_KEY` + approve staged release |
 | Packagist | PHP | Akun packagist.org + submit repo | **Mentok monorepo** (lihat bawah) |
 | Maven Central | Java/Kotlin | Akun Sonatype + verifikasi namespace | Ribet, lihat bawah |
 
 ## Per registry
 
-### PyPI — `publish-pypi.yml`
-1. Daftar https://pypi.org/account/register/ (email elkhaff27@gmail.com), aktifkan 2FA (wajib).
-2. Account settings → Publishing → Add a new pending publisher:
-   PyPI Project Name `stashcc`, Owner `elkhaff`, Repository `stash-sdk`,
-   Workflow `publish-pypi.yml`, Environment kosong.
-3. Jalankan workflow dari tab Actions. Selesai, tanpa token selamanya.
+### PyPI — `publish-pypi.yml` ✅ terbit 1.0.0 (2026-12-28)
+Akun `elkaff27` + 2FA aktif. Publisher yang didaftarkan sebelum package ada
+sudah aktif jadi trusted publisher setelah publish pertama sukses
+(project `stashcc`, repo `elkhaff/stash-sdk`, workflow
+`publish-pypi.yml`, environment kosong). Rilis berikutnya: naikkan
+versi di `python/pyproject.toml`, jalankan workflow. Tanpa token.
 
 ### crates.io — `publish-crates.yml`
 1. Login https://crates.io dengan GitHub elkhaff, verifikasi email.
@@ -38,13 +41,13 @@ File workflow di `.github/workflows/` harus dibuat lewat GitHub web UI
    repo `elkhaff/stash-sdk`, workflow `publish-crates.yml`.
 4. Berikutnya full otomatis OIDC.
 
-### RubyGems — `publish-rubygems.yml`
-1. Daftar https://rubygems.org/sign_up, aktifkan MFA (gemspec sudah
-   `rubygems_mfa_required: true`).
-2. Profile → Trusted publishers → Create: gem `stashcc` (pending publisher
-   untuk gem baru didukung), repository `elkhaff/stash-sdk`,
-   workflow `publish-rubygems.yml`.
-3. Jalankan workflow. Full otomatis OIDC.
+### RubyGems — `publish-rubygems.yml` ✅ terbit 1.0.0 (2026-12-28)
+Akun `elkaff27` + MFA aktif, trusted publisher terkonfigurasi
+(gem `stashcc`, repository `elkhaff/stash-sdk`, workflow
+`publish-rubygems.yml`). Workflow wajib menyebut owner ID:
+`rubygems/configure-rubygems-credentials` dengan `owner: "260043"`
+(syarat trusted publisher untuk gem baru saat publish pertama). Rilis
+berikutnya: naikkan versi gemspec, jalankan workflow. Full OIDC.
 
 ### NuGet — `publish-nuget.yml`
 1. Daftar https://www.nuget.org (akun Microsoft/GitHub).
@@ -54,25 +57,24 @@ File workflow di `.github/workflows/` harus dibuat lewat GitHub web UI
    buat `NUGET_USER` = username nuget.org Steven.
 4. Jalankan workflow. Full otomatis OIDC (API key temporer 1 jam).
 
-### pub.dev — `publish-pub.yml`
-1. Butuh akun Google; publish pertama `dart pub publish` dari lokal
-   (login Google di browser) karena automated publishing baru bisa
-   diaktifkan setelah package ada.
-2. Setelah ada: pub.dev package Admin → Automated publishing → aktifkan
-   GitHub Actions, repository `elkhaff/stash-sdk`, tag pattern bebas
-   (workflow kita manual dispatch; pub.dev menerima OIDC dari workflow
-   mana pun di repo itu bila diaktifkan tanpa tag pattern ketat —
-   set tag pattern `v{{version}}` hanya bila nanti publish via tag).
-3. Berikutnya workflow jalan sendiri.
+### pub.dev — `publish-pub.yml` ✅ terbit 1.0.0 (2026-12-27)
+Publish pertama manual `dart pub publish` (login Google
+elkhaff27@gmail.com). Automated publishing sudah aktif: GitHub
+Actions, repository `elkhaff/stash-sdk`, tag pattern `v{{version}}`,
+event push + workflow_dispatch, tanpa environment. Rilis berikutnya
+jalankan workflow / push tag versi.
 Catatan: description sudah dipendekkan ke 128 karakter (syarat 60–180),
 LICENSE + CHANGELOG.md + example/ sudah ditambah buat skor pub.dev.
 
-### Hex — `publish-hex.yml`
-1. Daftar https://hex.pm (email + password), konfirmasi email.
-2. Dashboard → API keys → buat key dengan permission `api:write`
-   (atau `package` publish), simpan sebagai secret repo `HEX_API_KEY`.
-   Hex tidak punya trusted publishing OIDC.
-3. Jalankan workflow. Otomatis selama secret ada.
+### Hex — `publish-hex.yml` ✅ terbit 1.0.0 (2026-12-28)
+Akun `elkaff27` + 2FA aktif. Hex tidak punya trusted publishing
+OIDC, jadi pakai API key `stash-sdk-publish` (permission publish)
+yang disimpan sebagai secret repo `HEX_API_KEY`; key kedaluwarsa
+2027-01-26, perbarui secret sebelum itu. Catatan: `mix hex.publish`
+masuk staged release dulu — harus di-approve manual di
+hex.pm/dashboard/staged-releases (minta kode 2FA) sebelum package
+benar-benar live. Rilis berikutnya: naikkan versi `elixir/mix.exs`,
+jalankan workflow, lalu approve staged release-nya.
 
 ### Packagist — PHP (belum ada workflow)
 Packagist membaca `composer.json` di **root repo**, sedangkan kita

@@ -4,9 +4,13 @@
 
 Client Python untuk [stash.cc.cd](https://stash.cc.cd), stdlib saja (tanpa dependency). Upload biasa; enkripsi password client-side hanya di SDK JavaScript.
 
+Dari [PyPI](https://pypi.org/project/stashcc/):
+
 ```bash
 pip install stashcc
 ```
+
+Atau dari source: clone repository ini lalu jalankan `pip install ./python`.
 
 ```python
 import stashcc
