@@ -24,6 +24,40 @@ fn agent() -> ureq::Agent {
     ureq::AgentBuilder::new().user_agent("stashcc-rust/1.0").build()
 }
 
+
+/// Kirim multipart/form-data manual (ureq 2 tidak punya modul multipart).
+/// Send multipart/form-data manually (ureq 2 has no multipart module).
+fn post_multipart(
+    path: &str,
+    fields: &[(&str, String)],
+    file_field: &str,
+    filename: &str,
+    mime: &str,
+    data: &[u8],
+) -> Result<Value> {
+    let boundary = format!("----stashcc{}", &sha256_hex(data)[..24]);
+    let mut body: Vec<u8> = Vec::new();
+    for (k, v) in fields {
+        body.extend_from_slice(
+            format!("--{boundary}\r\nContent-Disposition: form-data; name=\"{k}\"\r\n\r\n{v}\r\n").as_bytes(),
+        );
+    }
+    let safe_name = filename.replace('"', "");
+    body.extend_from_slice(
+        format!(
+            "--{boundary}\r\nContent-Disposition: form-data; name=\"{file_field}\"; filename=\"{safe_name}\"\r\nContent-Type: {mime}\r\n\r\n"
+        )
+        .as_bytes(),
+    );
+    body.extend_from_slice(data);
+    body.extend_from_slice(format!("\r\n--{boundary}--\r\n").as_bytes());
+    let res = agent()
+        .post(&format!("{BASE_URL}{path}"))
+        .set("Content-Type", &format!("multipart/form-data; boundary={boundary}"))
+        .send_bytes(&body)?;
+    Ok(res.into_json()?)
+}
+
 fn post_json(path: &str, payload: Value) -> Result<Value> {
     let res = agent().post(&format!("{BASE_URL}{path}")).send_json(payload)?;
     Ok(res.into_json()?)
@@ -44,41 +78,40 @@ pub fn upload(path: &Path, expiry: &str, max_downloads: Option<u32>) -> Result<V
     let sha = sha256_hex(&data);
 
     if data.len() < THRESHOLD {
-        let mut form = ureq::multipart::MultipartBuilder::new()
-            .add_text("expiry", expiry)
-            .add_text("sha", &sha);
+        let mut fields = vec![
+            ("expiry", expiry.to_string()),
+            ("sha", sha.clone()),
+        ];
         if let Some(m) = max_downloads {
-            form = form.add_text("maxDownloads", &m.to_string());
+            fields.push(("maxDownloads", m.to_string()));
         }
-        let res = form
-            .add_stream("file", &mut &data[..], Some(&name), Some(mime))?
-            .send_agent(&agent(), &format!("{BASE_URL}/api/upload"))?;
-        return Ok(res.into_json()?);
+        return post_multipart("/api/upload", &fields, "file", &name, mime, &data);
     }
 
     let upload_id: String = sha256_hex(&data)[..22].to_string();
     let total = (data.len() + CHUNK - 1) / CHUNK;
     for i in 0..total {
         let end = ((i + 1) * CHUNK).min(data.len());
-        let mut form = ureq::multipart::MultipartBuilder::new()
-            .add_text("uploadId", &upload_id)
-            .add_text("index", &i.to_string())
-            .add_text("total", &total.to_string());
+        let mut fields = vec![
+            ("uploadId", upload_id.clone()),
+            ("index", i.to_string()),
+            ("total", total.to_string()),
+        ];
         if i == 0 {
-            form = form.add_text("sha", &sha).add_text("expiry", expiry);
+            fields.push(("sha", sha.clone()));
+            fields.push(("expiry", expiry.to_string()));
             if let Some(m) = max_downloads {
-                form = form.add_text("maxDownloads", &m.to_string());
+                fields.push(("maxDownloads", m.to_string()));
             }
         }
-        let res: Value = form
-            .add_stream(
-                "chunk",
-                &mut &data[i * CHUNK..end],
-                Some(&format!("part-{i}")),
-                Some("application/octet-stream"),
-            )?
-            .send_agent(&agent(), &format!("{BASE_URL}/api/upload/chunk"))?
-            .into_json()?;
+        let res: Value = post_multipart(
+            "/api/upload/chunk",
+            &fields,
+            "chunk",
+            &format!("part-{i}"),
+            "application/octet-stream",
+            &data[i * CHUNK..end],
+        )?;
         if res.get("dedup").and_then(Value::as_bool) == Some(true) {
             return Ok(res);
         }
