@@ -23,19 +23,19 @@ Official multi-language SDKs for **[stash.cc.cd](https://stash.cc.cd)** — free
 <!-- smoke-status:start -->
 | Language | Folder | Install | Status |
 | --- | --- | --- | --- |
-| JavaScript (Node.js, Bun, browser) | [`javascript/`](javascript/) | `npm install stashcc` · `bun add stashcc` | ✅ Published on npm, runtime-tested |
-| Python | [`python/`](python/) | From source (PyPI release pending) | ✅ Runtime-tested |
-| PHP | [`php/`](php/) | From source (Packagist release pending) | ⚠️ Not yet runtime-tested |
-| Go | [`go/`](go/) | `go get github.com/elkhaff/stash-sdk/go` | ⚠️ Not yet compile-tested |
-| Rust | [`rust/`](rust/) | From source (crates.io release pending) | ⚠️ Not yet compile-tested |
-| Java | [`java/`](java/) | From source (Maven Central release pending) | ⚠️ Not yet compile-tested |
-| Kotlin | [`kotlin/`](kotlin/) | From source (Maven Central release pending) | ⚠️ Not yet compile-tested |
-| C# | [`csharp/`](csharp/) | From source (NuGet release pending) | ⚠️ Not yet compile-tested |
-| Ruby | [`ruby/`](ruby/) | From source (RubyGems release pending) | ⚠️ Not yet runtime-tested |
-| Dart | [`dart/`](dart/) | From source (pub.dev release pending) | ⚠️ Not yet compile-tested |
-| Swift | [`swift/`](swift/) | SwiftPM from this GitHub repository | ⚠️ Not yet compile-tested |
-| C++ | [`cpp/`](cpp/) | From source (CMake / FetchContent) | ⚠️ Not yet compile-tested |
-| Elixir | [`elixir/`](elixir/) | Git dependency (Hex release pending) | ⚠️ Not yet compile-tested |
+| JavaScript (Node.js, Bun, browser) | [`javascript/`](javascript/) | `npm install stashcc` · `bun add stashcc` | ✅ Published on npm, smoke test passed |
+| Python | [`python/`](python/) | From source (PyPI release pending) | ✅ Smoke test passed |
+| PHP | [`php/`](php/) | From source (Packagist release pending) | ❌ Smoke test failing |
+| Go | [`go/`](go/) | `go get github.com/elkhaff/stash-sdk/go` | ✅ Smoke test passed |
+| Rust | [`rust/`](rust/) | From source (crates.io release pending) | ❌ Smoke test failing |
+| Java | [`java/`](java/) | From source (Maven Central release pending) | ❌ Smoke test failing |
+| Kotlin | [`kotlin/`](kotlin/) | From source (Maven Central release pending) | ❌ Smoke test failing |
+| C# | [`csharp/`](csharp/) | From source (NuGet release pending) | ❌ Smoke test failing |
+| Ruby | [`ruby/`](ruby/) | From source (RubyGems release pending) | ❌ Smoke test failing |
+| Dart | [`dart/`](dart/) | From source (pub.dev release pending) | ✅ Smoke test passed |
+| Swift | [`swift/`](swift/) | SwiftPM from this GitHub repository | ✅ Smoke test passed |
+| C++ | [`cpp/`](cpp/) | From source (CMake / FetchContent) | ✅ Smoke test passed |
+| Elixir | [`elixir/`](elixir/) | Git dependency (Hex release pending) | ✅ Smoke test passed |
 <!-- smoke-status:end -->
 
 Every folder has its own README in English first, then Indonesian (`README.id.md`), with installation, a quick start, and the full API for that language.

@@ -23,19 +23,19 @@ SDK resmi multi-bahasa untuk **[stash.cc.cd](https://stash.cc.cd)** — berbagi 
 <!-- smoke-status:start -->
 | Bahasa | Folder | Install | Status |
 | --- | --- | --- | --- |
-| JavaScript (Node.js, Bun, browser) | [`javascript/`](javascript/) | `npm install stashcc` · `bun add stashcc` | ✅ Terbit di npm, teruji runtime |
-| Python | [`python/`](python/) | Dari source (rilis PyPI menyusul) | ✅ Teruji runtime |
-| PHP | [`php/`](php/) | Dari source (rilis Packagist menyusul) | ⚠️ Belum teruji runtime |
-| Go | [`go/`](go/) | `go get github.com/elkhaff/stash-sdk/go` | ⚠️ Belum teruji compile |
-| Rust | [`rust/`](rust/) | Dari source (rilis crates.io menyusul) | ⚠️ Belum teruji compile |
-| Java | [`java/`](java/) | Dari source (rilis Maven Central menyusul) | ⚠️ Belum teruji compile |
-| Kotlin | [`kotlin/`](kotlin/) | Dari source (rilis Maven Central menyusul) | ⚠️ Belum teruji compile |
-| C# | [`csharp/`](csharp/) | Dari source (rilis NuGet menyusul) | ⚠️ Belum teruji compile |
-| Ruby | [`ruby/`](ruby/) | Dari source (rilis RubyGems menyusul) | ⚠️ Belum teruji runtime |
-| Dart | [`dart/`](dart/) | Dari source (rilis pub.dev menyusul) | ⚠️ Belum teruji compile |
-| Swift | [`swift/`](swift/) | SwiftPM dari repo GitHub ini | ⚠️ Belum teruji compile |
-| C++ | [`cpp/`](cpp/) | Dari source (CMake / FetchContent) | ⚠️ Belum teruji compile |
-| Elixir | [`elixir/`](elixir/) | Git dependency (rilis Hex menyusul) | ⚠️ Belum teruji compile |
+| JavaScript (Node.js, Bun, browser) | [`javascript/`](javascript/) | `npm install stashcc` · `bun add stashcc` | ✅ Terbit di npm, smoke test lulus |
+| Python | [`python/`](python/) | Dari source (rilis PyPI menyusul) | ✅ Smoke test lulus |
+| PHP | [`php/`](php/) | Dari source (rilis Packagist menyusul) | ❌ Smoke test gagal |
+| Go | [`go/`](go/) | `go get github.com/elkhaff/stash-sdk/go` | ✅ Smoke test lulus |
+| Rust | [`rust/`](rust/) | Dari source (rilis crates.io menyusul) | ❌ Smoke test gagal |
+| Java | [`java/`](java/) | Dari source (rilis Maven Central menyusul) | ❌ Smoke test gagal |
+| Kotlin | [`kotlin/`](kotlin/) | Dari source (rilis Maven Central menyusul) | ❌ Smoke test gagal |
+| C# | [`csharp/`](csharp/) | Dari source (rilis NuGet menyusul) | ❌ Smoke test gagal |
+| Ruby | [`ruby/`](ruby/) | Dari source (rilis RubyGems menyusul) | ❌ Smoke test gagal |
+| Dart | [`dart/`](dart/) | Dari source (rilis pub.dev menyusul) | ✅ Smoke test lulus |
+| Swift | [`swift/`](swift/) | SwiftPM dari repo GitHub ini | ✅ Smoke test lulus |
+| C++ | [`cpp/`](cpp/) | Dari source (CMake / FetchContent) | ✅ Smoke test lulus |
+| Elixir | [`elixir/`](elixir/) | Git dependency (rilis Hex menyusul) | ✅ Smoke test lulus |
 <!-- smoke-status:end -->
 
 Setiap folder punya README sendiri berbahasa Inggris dulu, lalu Indonesia (`README.id.md`), berisi cara install, quick start, dan API lengkap bahasa itu.
