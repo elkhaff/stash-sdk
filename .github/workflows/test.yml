@@ -1,0 +1,178 @@
+name: Smoke tests
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "README.md"
+      - "README.id.md"
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: smoke-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  smoke:
+    name: smoke (${{ matrix.language }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - language: javascript
+            os: ubuntu-latest
+          - language: python
+            os: ubuntu-latest
+          - language: php
+            os: ubuntu-latest
+          - language: go
+            os: ubuntu-latest
+          - language: rust
+            os: ubuntu-latest
+          - language: java
+            os: ubuntu-latest
+          - language: kotlin
+            os: ubuntu-latest
+          - language: csharp
+            os: ubuntu-latest
+          - language: ruby
+            os: ubuntu-latest
+          - language: dart
+            os: ubuntu-latest
+          - language: swift
+            os: macos-latest
+          - language: cpp
+            os: ubuntu-latest
+          - language: elixir
+            os: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - if: matrix.language == 'javascript'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - if: matrix.language == 'python'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - if: matrix.language == 'php'
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          extensions: curl, json
+      - if: matrix.language == 'go'
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.22"
+      - if: matrix.language == 'rust'
+        uses: dtolnay/rust-toolchain@stable
+      - if: matrix.language == 'java' || matrix.language == 'kotlin'
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - if: matrix.language == 'kotlin'
+        name: Install Kotlin compiler
+        run: |
+          curl -fsSL -o /tmp/kotlin.zip https://github.com/JetBrains/kotlin/releases/download/v2.0.21/kotlin-compiler-2.0.21.zip
+          unzip -q /tmp/kotlin.zip -d /tmp
+          echo "/tmp/kotlinc/bin" >> "$GITHUB_PATH"
+      - if: matrix.language == 'csharp'
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+      - if: matrix.language == 'ruby'
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+      - if: matrix.language == 'dart'
+        uses: dart-lang/setup-dart@v1
+      - if: matrix.language == 'elixir'
+        uses: erlef/setup-beam@v1
+        with:
+          elixir-version: "1.17"
+          otp-version: "27"
+      - if: matrix.language == 'cpp'
+        name: Install libcurl
+        run: sudo apt-get update && sudo apt-get install -y libcurl4-openssl-dev g++
+
+      - name: Smoke test ${{ matrix.language }}
+        id: smoke
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -e
+          case "${{ matrix.language }}" in
+            javascript) node javascript/smoke.js ;;
+            python) python3 python/smoke.py ;;
+            php) php php/smoke.php ;;
+            go) cd go && go test -run TestSmoke -v ./... ;;
+            rust) cd rust && cargo test --test smoke -- --nocapture ;;
+            java)
+              mkdir -p /tmp/classes
+              javac -d /tmp/classes java/src/main/java/cc/stash/Stash.java java/smoke/Smoke.java
+              java -cp /tmp/classes Smoke ;;
+            kotlin)
+              kotlinc kotlin/src/main/kotlin/cc/stash/Stash.kt kotlin/smoke/Smoke.kt -include-runtime -d /tmp/smoke.jar
+              java -jar /tmp/smoke.jar ;;
+            csharp) dotnet run --project csharp/smoke/smoke.csproj ;;
+            ruby) ruby ruby/smoke.rb ;;
+            dart) dart dart/smoke.dart ;;
+            swift) cd swift && swift run Smoke ;;
+            cpp)
+              g++ -std=c++17 -I cpp/include cpp/smoke.cpp -lcurl -o /tmp/smoke-cpp
+              /tmp/smoke-cpp ;;
+            elixir) cd elixir && mix run smoke.exs ;;
+          esac
+
+      - name: Record result
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p result
+          status=failed
+          if [ "${{ steps.smoke.outcome }}" = "success" ]; then status=passed; fi
+          printf '{"language":"%s","status":"%s"}\n' "${{ matrix.language }}" "$status" > result/${{ matrix.language }}.json
+          cat result/${{ matrix.language }}.json
+
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: smoke-result-${{ matrix.language }}
+          path: result/
+
+      - name: Fail if smoke test failed
+        if: steps.smoke.outcome != 'success'
+        run: exit 1
+
+  update-status:
+    name: update README status
+    needs: smoke
+    if: always() && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: smoke-result-*
+          path: results
+          merge-multiple: true
+      - name: Update README status table
+        run: python3 .github/scripts/update-status.py results
+      - name: Commit only if status changed
+        run: |
+          if git diff --quiet README.md README.id.md; then
+            echo "status unchanged, no commit"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md README.id.md
+          git commit -m "docs: update smoke test status [skip ci]"
+          git push
