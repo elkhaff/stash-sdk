@@ -1,0 +1,24 @@
+name: Bug report
+description: Report a bug in one of the SDKs
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: language
+    attributes:
+      label: Language / SDK
+      options: [JavaScript, Python, PHP, Go, Rust, Java, Kotlin, "C#", Ruby, Dart, Swift, "C++", Elixir]
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Expected vs actual behavior, with a minimal code sample.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: SDK version, runtime version, OS.

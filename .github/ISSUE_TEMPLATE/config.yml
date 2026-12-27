@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: stash.cc.cd docs
+    url: https://stash.cc.cd/docs
+    about: API documentation
