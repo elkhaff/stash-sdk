@@ -36,7 +36,7 @@ defmodule Stashcc.MixProject do
         "GitHub" => @source_url,
         "Website" => "https://stash.cc.cd"
       },
-      files: ~w(lib mix.exs README.md README.id.md)
+      files: ~w(lib mix.exs README.md README.id.md LICENSE)
     ]
   end
 end

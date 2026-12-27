@@ -1,11 +1,16 @@
 name: stashcc
 description: >-
-  Dart client for stash.cc.cd, free anonymous file sharing (up to 50 MB,
-  expiry and download limits, albums). Zero dependencies; plain uploads
-  only, client-side password encryption is JavaScript-SDK only.
+  Dart client for stash.cc.cd, free anonymous file sharing up to 50 MB
+  with expiry, download limits and albums. Zero dependencies.
 version: 1.0.0
 homepage: https://stash.cc.cd
 repository: https://github.com/elkhaff/stash-sdk
+issue_tracker: https://github.com/elkhaff/stash-sdk/issues
+topics:
+  - file-sharing
+  - upload
+  - cdn
+  - stash
 
 environment:
   sdk: ">=3.0.0 <4.0.0"

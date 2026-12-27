@@ -8,12 +8,19 @@ version = "1.0.0"
 description = "Python client for stash.cc.cd — free anonymous file sharing, no signup, expiring links. Klien Python untuk stash.cc.cd."
 readme = "README.md"
 license = { text = "MIT" }
+authors = [{ name = "elkhaff" }]
+classifiers = [
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Internet :: File Transfer Protocol (FTP)",
+]
 requires-python = ">=3.8"
 keywords = ["file-sharing", "file-upload", "upload", "cdn", "stash", "temporary-files"]
 
 [project.urls]
 Homepage = "https://stash.cc.cd"
 Repository = "https://github.com/elkhaff/stash-sdk"
+Issues = "https://github.com/elkhaff/stash-sdk/issues"
 
 [tool.setuptools]
 py-modules = ["stashcc"]

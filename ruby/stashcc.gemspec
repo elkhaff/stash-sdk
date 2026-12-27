@@ -13,12 +13,13 @@ Gem::Specification.new do |spec|
   spec.license = "MIT"
   spec.required_ruby_version = ">= 3.0"
 
-  spec.files = Dir["lib/**/*.rb", "README.md", "README.id.md"]
+  spec.files = Dir["lib/**/*.rb", "README.md", "README.id.md", "LICENSE"]
   spec.require_paths = ["lib"]
 
   spec.metadata = {
     "homepage_uri" => spec.homepage,
     "source_code_uri" => "https://github.com/elkhaff/stash-sdk",
-    "bug_tracker_uri" => "https://github.com/elkhaff/stash-sdk/issues"
+    "bug_tracker_uri" => "https://github.com/elkhaff/stash-sdk/issues",
+    "rubygems_mfa_required" => "true"
   }
 end

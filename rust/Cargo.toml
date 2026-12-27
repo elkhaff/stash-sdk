@@ -6,6 +6,9 @@ description = "Rust client for stash.cc.cd — free anonymous file sharing, no s
 license = "MIT"
 homepage = "https://stash.cc.cd"
 repository = "https://github.com/elkhaff/stash-sdk"
+readme = "README.md"
+documentation = "https://docs.rs/stashcc"
+include = ["src/**/*.rs", "Cargo.toml", "README.md", "README.id.md", "LICENSE"]
 keywords = ["file-sharing", "file-upload", "upload", "cdn", "stash"]
 categories = ["api-bindings", "web-programming::http-client"]
 
