@@ -20,6 +20,8 @@ jobs:
           ruby-version: "3.3"
       - name: Configure RubyGems credentials (trusted publishing)
         uses: rubygems/configure-rubygems-credentials@main
+        with:
+          owner: "260043"
       - name: Build and push gem
         run: |
           gem build stashcc.gemspec
