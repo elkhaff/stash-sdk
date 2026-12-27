@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "stashcc"
+version = "1.0.0"
+description = "Python client for stash.cc.cd — free anonymous file sharing, no signup, expiring links. Klien Python untuk stash.cc.cd."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.8"
+keywords = ["file-sharing", "file-upload", "upload", "cdn", "stash", "temporary-files"]
+
+[project.urls]
+Homepage = "https://stash.cc.cd"
+Repository = "https://github.com/elkhaff/stash-sdk"
+
+[tool.setuptools]
+py-modules = ["stashcc"]

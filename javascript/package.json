@@ -1,0 +1,54 @@
+{
+	"name": "stashcc",
+	"version": "1.4.1",
+	"description": "Free anonymous file sharing SDK for stash.cc.cd \u2014 upload & download with chunking, dedup, expiring links and client-side encryption. SDK berbagi file anonim gratis, tanpa dependency.",
+	"main": "index.js",
+	"type": "commonjs",
+	"files": [
+		"index.js",
+		"lib",
+		"README.md",
+		"README.id.md"
+	],
+	"keywords": [
+		"file-sharing",
+		"file-upload",
+		"upload",
+		"download",
+		"file-transfer",
+		"cloud-storage",
+		"file-storage",
+		"storage",
+		"cdn",
+		"encryption",
+		"e2e-encryption",
+		"chunked-upload",
+		"resumable-upload",
+		"short-url",
+		"file-api",
+		"sdk",
+		"javascript",
+		"nodejs",
+		"browser",
+		"zero-dependency",
+		"telegram",
+		"stash",
+		"temporary-files",
+		"anonymous-upload",
+		"expiring-links"
+	],
+	"license": "MIT",
+	"engines": {
+		"node": ">=18"
+	},
+	"homepage": "https://stash.cc.cd/docs",
+	"author": "elkaff27",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/elkhaff/stash-sdk.git",
+		"directory": "javascript"
+	},
+	"bugs": {
+		"url": "https://github.com/elkhaff/stash-sdk/issues"
+	}
+}

@@ -1,0 +1,15 @@
+[package]
+name = "stashcc"
+version = "1.0.0"
+edition = "2021"
+description = "Rust client for stash.cc.cd — free anonymous file sharing, no signup, expiring links. Klien Rust untuk stash.cc.cd."
+license = "MIT"
+homepage = "https://stash.cc.cd"
+repository = "https://github.com/elkhaff/stash-sdk"
+keywords = ["file-sharing", "file-upload", "upload", "cdn", "stash"]
+categories = ["api-bindings", "web-programming::http-client"]
+
+[dependencies]
+ureq = { version = "2", features = ["json", "multipart"] }
+serde_json = "1"
+sha2 = "0.10"

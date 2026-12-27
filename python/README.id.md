@@ -1,0 +1,32 @@
+# stashcc untuk Python
+
+Client Python untuk [stash.cc.cd](https://stash.cc.cd), stdlib saja (tanpa dependency). Upload biasa; enkripsi password client-side hanya di SDK JavaScript. English: [README.md](README.md).
+
+```bash
+pip install stashcc
+```
+
+```python
+import stashcc
+
+res = stashcc.upload("foto.jpg", expiry="1d", max_downloads=3)
+print(res["url"])           # https://f.stash.cc.cd/<id>
+print(res["delete_token"])  # simpan, cuma muncul sekali
+
+data = stashcc.download(res["id"])
+stashcc.extend(res["id"], res["delete_token"], "1mo")
+stashcc.remove(res["id"], res["delete_token"])
+album = stashcc.album([id1, id2])
+stashcc.report(res["id"], "spam", "catatan")
+print(stashcc.health())
+```
+
+Masa berlaku: `5m`, `1h`, `1d`, `1mo`, `forever`. Batas unduhan: `1`, `3`, `10`. Maksimal 50 MB, otomatis chunked di atas 4 MB.
+
+## Dukung
+
+Kalau stash.cc.cd membantumu, pertimbangkan mendukung pengembangnya: [donasi via Penggemar](https://penggemar.id/elkaff_void/donate).
+
+## Lisensi
+
+MIT © 2026 elkaff. Lihat [LICENSE](../LICENSE).

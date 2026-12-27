@@ -1,0 +1,16 @@
+{
+    "name": "elkaff/stashcc",
+    "description": "PHP client for stash.cc.cd — free anonymous file sharing, no signup, expiring links. Klien PHP untuk stash.cc.cd.",
+    "type": "library",
+    "license": "MIT",
+    "homepage": "https://stash.cc.cd",
+    "keywords": ["file-sharing", "file-upload", "upload", "cdn", "stash", "temporary-files"],
+    "require": {
+        "php": ">=8.1",
+        "ext-curl": "*",
+        "ext-json": "*"
+    },
+    "autoload": {
+        "psr-4": { "Elkaff\\Stash\\": "src/" }
+    }
+}
