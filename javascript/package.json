@@ -1,6 +1,6 @@
 {
 	"name": "stashcc",
-	"version": "1.4.1",
+	"version": "1.4.3",
 	"description": "Free anonymous file sharing SDK for stash.cc.cd \u2014 upload & download with chunking, dedup, expiring links and client-side encryption. SDK berbagi file anonim gratis, tanpa dependency.",
 	"main": "index.js",
 	"type": "commonjs",
