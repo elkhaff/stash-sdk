@@ -14,7 +14,7 @@ permissions:
 
 concurrency:
   group: smoke-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   smoke:
@@ -158,6 +158,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/download-artifact@v4
         with:
           pattern: smoke-result-*
@@ -175,4 +177,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add README.md README.id.md
           git commit -m "docs: update smoke test status [skip ci]"
+          git pull --rebase origin main
           git push
