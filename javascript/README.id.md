@@ -155,4 +155,4 @@ Kalau stash.cc.cd membantumu, pertimbangkan mendukung pengembangnya: [donasi via
 
 ## Lisensi
 
-MIT © 2026 elkaff. Lihat [LICENSE](../LICENSE).
+MIT © 2026 elkhaff. Lihat [LICENSE](../LICENSE).

@@ -1,6 +1,8 @@
 # stashcc untuk PHP
 
-Client PHP untuk [stash.cc.cd](https://stash.cc.cd) memakai curl (PHP >= 8.1). Upload biasa; enkripsi password client-side hanya di SDK JavaScript. English: [README.md](README.md).
+[English](README.md) · **Bahasa Indonesia**
+
+Client PHP untuk [stash.cc.cd](https://stash.cc.cd) memakai curl (PHP >= 8.1). Upload biasa; enkripsi password client-side hanya di SDK JavaScript.
 
 ```bash
 composer require elkaff/stashcc
@@ -32,4 +34,4 @@ Kalau stash.cc.cd membantumu, pertimbangkan mendukung pengembangnya: [donasi via
 
 ## Lisensi
 
-MIT © 2026 elkaff. Lihat [LICENSE](../LICENSE).
+MIT © 2026 elkhaff. Lihat [LICENSE](../LICENSE).

@@ -1,6 +1,8 @@
 # stashcc for Python
 
-Python client for [stash.cc.cd](https://stash.cc.cd), standard library only (no dependencies). Plain uploads; client-side password encryption is JavaScript-SDK only. Indonesian: [README.id.md](README.id.md).
+**English** · [Bahasa Indonesia](README.id.md)
+
+Python client for [stash.cc.cd](https://stash.cc.cd), standard library only (no dependencies). Plain uploads; client-side password encryption is JavaScript-SDK only.
 
 ```bash
 pip install stashcc
@@ -29,4 +31,4 @@ If stash.cc.cd helps you, consider supporting the developer: [donate via Penggem
 
 ## License
 
-MIT © 2026 elkaff. See [LICENSE](../LICENSE).
+MIT © 2026 elkhaff. See [LICENSE](../LICENSE).

@@ -160,7 +160,7 @@ try {
 - API docs: [stash.cc.cd/docs](https://stash.cc.cd/docs)
 - Source: [github.com/elkhaff/stash](https://github.com/elkhaff/stash/tree/main/sdk)
 
-MIT © elkaff27
+MIT © 2026 elkhaff
 
 ## Support
 
@@ -168,4 +168,4 @@ If stash.cc.cd helps you, consider supporting the developer: [donate via Penggem
 
 ## License
 
-MIT © 2026 elkaff. See [LICENSE](../LICENSE).
+MIT © 2026 elkhaff. See [LICENSE](../LICENSE).

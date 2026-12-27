@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>StashCc</RootNamespace>
+    <AssemblyName>stashcc</AssemblyName>
+
+    <!-- NuGet metadata / metadata NuGet -->
+    <PackageId>stashcc</PackageId>
+    <Version>1.0.0</Version>
+    <Authors>elkhaff</Authors>
+    <Description>C# client for stash.cc.cd — free anonymous file sharing up to 50 MB with expiry and download limits. Client C# untuk stash.cc.cd — berbagi file anonim gratis hingga 50 MB dengan masa berlaku dan batas unduhan.</Description>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://stash.cc.cd</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/elkhaff/stash-sdk</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageTags>stash;file-sharing;upload;stashcc</PackageTags>
+  </PropertyGroup>
+
+</Project>

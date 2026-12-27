@@ -1,22 +1,42 @@
 # stash-sdk
 
-SDK resmi multi-bahasa untuk [stash.cc.cd](https://stash.cc.cd) — berbagi file anonim gratis tanpa daftar: upload sampai 50 MB, dapat tautan pendek, atur masa berlaku (5 menit sampai selamanya) dan batas unduhan, gabungkan file jadi album. Versi Inggris: [README.md](README.md).
+[English](README.md) · **Bahasa Indonesia**
+
+SDK resmi multi-bahasa untuk **[stash.cc.cd](https://stash.cc.cd)** — berbagi file sementara secara anonim dan gratis, tanpa daftar dan tanpa API key. Upload file sampai 50 MB, dapat tautan pendek yang bisa kedaluwarsa, atur batas unduhan, gabungkan file jadi album, lalu hapus atau perpanjang masa berlakunya dengan token pemilik.
 
 > Repo ini hanya berisi client SDK. Source layanan web stash.cc.cd bersifat private.
 
+## Fitur
+
+- **Tanpa akun, tanpa API key** — langsung upload dan bagikan.
+- **Tautan kedaluwarsa** — 5 menit, 1 jam, 1 hari, 1 bulan, atau selamanya.
+- **Batas unduhan** — batasi file maksimal 1, 3, atau 10 kali unduh.
+- **Album** — gabungkan 2–20 file jadi satu tautan album.
+- **Kontrol pemilik** — hapus atau perpanjang file dengan `delete_token` (cuma muncul sekali, simpan baik-baik).
+- **Upload chunked** — file 4 MB ke atas otomatis dikirim per potongan 2 MB, dengan deduplikasi SHA-256.
+- **Enkripsi client-side (khusus JavaScript)** — enkripsi password AES-GCM, password tidak pernah sampai ke server. Client lain upload biasa dan menyatakannya apa adanya.
+
 ## Bahasa
 
-| Bahasa | Folder | Install |
-| --- | --- | --- |
-| JavaScript (Node.js, Bun, browser) | [`javascript/`](javascript/) | `npm install stashcc` |
-| Python | [`python/`](python/) | `pip install stashcc` |
-| PHP | [`php/`](php/) | `composer require elkaff/stashcc` |
-| Go | [`go/`](go/) | `go get github.com/elkhaff/stash-sdk/go` |
-| Rust | [`rust/`](rust/) | `cargo add stashcc` |
+| Bahasa | Folder | Install | Status |
+| --- | --- | --- | --- |
+| JavaScript (Node.js, Bun, browser) | [`javascript/`](javascript/) | `npm install stashcc` · `bun add stashcc` | ✅ Terbit di npm, teruji runtime |
+| Python | [`python/`](python/) | Dari source (rilis PyPI menyusul) | ✅ Teruji runtime |
+| PHP | [`php/`](php/) | Dari source (rilis Packagist menyusul) | ⚠️ Belum teruji runtime |
+| Go | [`go/`](go/) | `go get github.com/elkhaff/stash-sdk/go` | ⚠️ Belum teruji compile |
+| Rust | [`rust/`](rust/) | Dari source (rilis crates.io menyusul) | ⚠️ Belum teruji compile |
+| Java | [`java/`](java/) | Dari source (rilis Maven Central menyusul) | ⚠️ Belum teruji compile |
+| Kotlin | [`kotlin/`](kotlin/) | Dari source (rilis Maven Central menyusul) | ⚠️ Belum teruji compile |
+| C# | [`csharp/`](csharp/) | Dari source (rilis NuGet menyusul) | ⚠️ Belum teruji compile |
+| Ruby | [`ruby/`](ruby/) | Dari source (rilis RubyGems menyusul) | ⚠️ Belum teruji runtime |
+| Dart | [`dart/`](dart/) | Dari source (rilis pub.dev menyusul) | ⚠️ Belum teruji compile |
+| Swift | [`swift/`](swift/) | SwiftPM dari repo GitHub ini | ⚠️ Belum teruji compile |
+| C++ | [`cpp/`](cpp/) | Dari source (CMake / FetchContent) | ⚠️ Belum teruji compile |
+| Elixir | [`elixir/`](elixir/) | Git dependency (rilis Hex menyusul) | ⚠️ Belum teruji compile |
 
-JavaScript juga jalan di Bun (`bun add stashcc`) dan browser, dan satu-satunya client dengan enkripsi password client-side (AES-GCM, password tidak pernah sampai server). Client lain upload biasa dengan API yang sama: expiry / batas unduhan / album / hapus / perpanjang / lapor / health.
+Setiap folder punya README sendiri berbahasa Inggris dulu, lalu Indonesia (`README.id.md`), berisi cara install, quick start, dan API lengkap bahasa itu.
 
-## Mulai cepat (JavaScript)
+## Quick start (JavaScript)
 
 ```bash
 npm install stashcc
@@ -27,7 +47,7 @@ const stash = require('stashcc');
 const fs = require('fs');
 
 async function main() {
-  const file = new File([fs.readFileSync('foto.jpg')], 'foto.jpg', { type: 'image/jpeg' });
+  const file = new File([fs.readFileSync('photo.jpg')], 'photo.jpg', { type: 'image/jpeg' });
   const res = await stash.upload(file, { expiry: '1d', maxDownloads: 3 });
   console.log(res.url);          // https://f.stash.cc.cd/<id>
   console.log(res.delete_token); // simpan, cuma muncul sekali
@@ -35,12 +55,26 @@ async function main() {
 main();
 ```
 
-Contoh tiap bahasa ada di README foldernya. Dokumentasi API lengkap: https://stash.cc.cd/docs · Paket npm: https://www.npmjs.com/package/stashcc
+## Ringkasan API
 
-## Dukung
+Semua client menyediakan operasi yang sama (nama mengikuti konvensi tiap bahasa):
 
-Kalau stash.cc.cd membantumu, pertimbangkan mendukung pengembangnya: [donasi via Penggemar](https://penggemar.id/elkaff_void/donate).
+| Operasi | Deskripsi |
+| --- | --- |
+| `upload` | Upload file dengan `expiry` (`5m` \| `1h` \| `1d` \| `1mo` \| `forever`) dan `maxDownloads` opsional (`1` \| `3` \| `10`). Mengembalikan `id`, `url`, `dl`, `delete_token`. |
+| `download` | Unduh file berdasarkan id sebagai bytes. |
+| `remove` | Hapus file dengan `delete_token`-nya. |
+| `extend` | Perpanjang masa berlaku file dengan `delete_token`-nya. |
+| `album` | Gabungkan 2–20 id file jadi tautan album. |
+| `report` | Laporkan file (`spam` \| `malware` \| `illegal` \| `privacy` \| `other`). |
+| `health` | Cek status layanan: `{ ok, checked_at }`. |
+
+Dokumentasi API lengkap: https://stash.cc.cd/docs · Paket npm: https://www.npmjs.com/package/stashcc
+
+## Support
+
+Kalau stash.cc.cd membantumu, pertimbangkan mendukung developer-nya: [donate via Penggemar](https://penggemar.id/elkaff_void/donate).
 
 ## Lisensi
 
-MIT © 2026 elkaff. Lihat [LICENSE](LICENSE).
+MIT © 2026 elkhaff. Lihat [LICENSE](LICENSE).

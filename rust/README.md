@@ -1,6 +1,8 @@
 # stashcc for Rust
 
-Rust client for [stash.cc.cd](https://stash.cc.cd) (ureq + serde_json). Plain uploads; client-side password encryption is JavaScript-SDK only. Indonesian: [README.id.md](README.id.md).
+**English** · [Bahasa Indonesia](README.id.md)
+
+Rust client for [stash.cc.cd](https://stash.cc.cd) (ureq + serde_json). Plain uploads; client-side password encryption is JavaScript-SDK only.
 
 ```bash
 cargo add stashcc
@@ -36,4 +38,4 @@ If stash.cc.cd helps you, consider supporting the developer: [donate via Penggem
 
 ## License
 
-MIT © 2026 elkaff. See [LICENSE](../LICENSE).
+MIT © 2026 elkhaff. See [LICENSE](../LICENSE).

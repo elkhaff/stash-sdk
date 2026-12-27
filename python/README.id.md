@@ -1,6 +1,8 @@
 # stashcc untuk Python
 
-Client Python untuk [stash.cc.cd](https://stash.cc.cd), stdlib saja (tanpa dependency). Upload biasa; enkripsi password client-side hanya di SDK JavaScript. English: [README.md](README.md).
+[English](README.md) · **Bahasa Indonesia**
+
+Client Python untuk [stash.cc.cd](https://stash.cc.cd), stdlib saja (tanpa dependency). Upload biasa; enkripsi password client-side hanya di SDK JavaScript.
 
 ```bash
 pip install stashcc
@@ -29,4 +31,4 @@ Kalau stash.cc.cd membantumu, pertimbangkan mendukung pengembangnya: [donasi via
 
 ## Lisensi
 
-MIT © 2026 elkaff. Lihat [LICENSE](../LICENSE).
+MIT © 2026 elkhaff. Lihat [LICENSE](../LICENSE).

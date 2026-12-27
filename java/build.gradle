@@ -1,0 +1,38 @@
+// stashcc — client Java untuk stash.cc.cd / Java client for stash.cc.cd.
+// Setara pom.xml: group cc.stash, artifact stashcc, versi 1.0.0, Java 17, MIT.
+// Equivalent to pom.xml: group cc.stash, artifact stashcc, version 1.0.0, Java 17, MIT.
+
+plugins {
+    id 'java-library'
+}
+
+group = 'cc.stash'
+version = '1.0.0'
+description = 'Java client for stash.cc.cd (standard library only, no dependencies)'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+    withSourcesJar()
+}
+
+repositories {
+    mavenCentral()
+}
+
+// Tanpa dependency: hanya java.net.http dari stdlib.
+// No dependencies: java.net.http from the standard library only.
+dependencies {
+}
+
+tasks.named('jar') {
+    archiveBaseName = 'stashcc'
+    manifest {
+        attributes(
+            'Implementation-Title': 'stashcc',
+            'Implementation-Version': project.version,
+            'Implementation-Vendor': 'elkhaff'
+        )
+    }
+}

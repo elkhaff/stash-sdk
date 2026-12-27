@@ -1,6 +1,8 @@
 # stashcc for Go
 
-Go client for [stash.cc.cd](https://stash.cc.cd), standard library only. Plain uploads; client-side password encryption is JavaScript-SDK only. Indonesian: [README.id.md](README.id.md).
+**English** · [Bahasa Indonesia](README.id.md)
+
+Go client for [stash.cc.cd](https://stash.cc.cd), standard library only. Plain uploads; client-side password encryption is JavaScript-SDK only.
 
 ```bash
 go get github.com/elkhaff/stash-sdk/go
@@ -39,4 +41,4 @@ If stash.cc.cd helps you, consider supporting the developer: [donate via Penggem
 
 ## License
 
-MIT © 2026 elkaff. See [LICENSE](../LICENSE).
+MIT © 2026 elkhaff. See [LICENSE](../LICENSE).

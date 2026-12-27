@@ -1,20 +1,40 @@
 # stash-sdk
 
-Official multi-language SDKs for [stash.cc.cd](https://stash.cc.cd) — free anonymous file sharing with no signup: upload up to 50 MB, get a short link, set expiry (5 minutes to forever) and download limits, group files into albums. Indonesian version: [README.id.md](README.id.md).
+**English** · [Bahasa Indonesia](README.id.md)
+
+Official multi-language SDKs for **[stash.cc.cd](https://stash.cc.cd)** — free, anonymous, temporary file sharing with no sign-up and no API key. Upload a file up to 50 MB, get a short expiring link, set download limits, group files into albums, and delete or extend them with an owner token.
 
 > This repository contains client SDKs only. The stash.cc.cd web service source is private.
 
+## Features
+
+- **No account, no API key** — upload and share immediately.
+- **Expiring links** — 5 minutes, 1 hour, 1 day, 1 month, or forever.
+- **Download limits** — cap a file at 1, 3, or 10 downloads.
+- **Albums** — combine 2–20 files into one shareable album link.
+- **Owner controls** — delete or extend a file with its `delete_token` (shown only once, keep it safe).
+- **Chunked uploads** — files of 4 MB and up are sent in 2 MB chunks automatically, with SHA-256 deduplication.
+- **Client-side encryption (JavaScript only)** — AES-GCM password encryption where the password never reaches the server. Other clients do plain uploads and say so honestly.
+
 ## Languages
 
-| Language | Folder | Install |
-| --- | --- | --- |
-| JavaScript (Node.js, Bun, browser) | [`javascript/`](javascript/) | `npm install stashcc` |
-| Python | [`python/`](python/) | `pip install stashcc` |
-| PHP | [`php/`](php/) | `composer require elkaff/stashcc` |
-| Go | [`go/`](go/) | `go get github.com/elkhaff/stash-sdk/go` |
-| Rust | [`rust/`](rust/) | `cargo add stashcc` |
+| Language | Folder | Install | Status |
+| --- | --- | --- | --- |
+| JavaScript (Node.js, Bun, browser) | [`javascript/`](javascript/) | `npm install stashcc` · `bun add stashcc` | ✅ Published on npm, runtime-tested |
+| Python | [`python/`](python/) | From source (PyPI release pending) | ✅ Runtime-tested |
+| PHP | [`php/`](php/) | From source (Packagist release pending) | ⚠️ Not yet runtime-tested |
+| Go | [`go/`](go/) | `go get github.com/elkhaff/stash-sdk/go` | ⚠️ Not yet compile-tested |
+| Rust | [`rust/`](rust/) | From source (crates.io release pending) | ⚠️ Not yet compile-tested |
+| Java | [`java/`](java/) | From source (Maven Central release pending) | ⚠️ Not yet compile-tested |
+| Kotlin | [`kotlin/`](kotlin/) | From source (Maven Central release pending) | ⚠️ Not yet compile-tested |
+| C# | [`csharp/`](csharp/) | From source (NuGet release pending) | ⚠️ Not yet compile-tested |
+| Ruby | [`ruby/`](ruby/) | From source (RubyGems release pending) | ⚠️ Not yet runtime-tested |
+| Dart | [`dart/`](dart/) | From source (pub.dev release pending) | ⚠️ Not yet compile-tested |
+| Swift | [`swift/`](swift/) | SwiftPM from this GitHub repository | ⚠️ Not yet compile-tested |
+| C++ | [`cpp/`](cpp/) | From source (CMake / FetchContent) | ⚠️ Not yet compile-tested |
+| Elixir | [`elixir/`](elixir/) | Git dependency (Hex release pending) | ⚠️ Not yet compile-tested |
 
-JavaScript also works with Bun (`bun add stashcc`) and in the browser, and is the only client with client-side password encryption (AES-GCM, password never reaches the server). The other clients do plain uploads with the same expiry / download-limit / album / delete / extend / report / health API.
+Every folder has its own README in English first, then Indonesian (`README.id.md`), with installation, a quick start, and the full API for that language.
 
 ## Quick start (JavaScript)
 
@@ -35,7 +55,21 @@ async function main() {
 main();
 ```
 
-Per-language examples live in each folder's README. Full API docs: https://stash.cc.cd/docs · npm package: https://www.npmjs.com/package/stashcc
+## API at a glance
+
+Every client exposes the same operations (names follow each language's conventions):
+
+| Operation | Description |
+| --- | --- |
+| `upload` | Upload a file with `expiry` (`5m` \| `1h` \| `1d` \| `1mo` \| `forever`) and optional `maxDownloads` (`1` \| `3` \| `10`). Returns `id`, `url`, `dl`, `delete_token`. |
+| `download` | Download a file by id as bytes. |
+| `remove` | Delete a file with its `delete_token`. |
+| `extend` | Extend a file's lifetime with its `delete_token`. |
+| `album` | Combine 2–20 file ids into an album link. |
+| `report` | Report a file (`spam` \| `malware` \| `illegal` \| `privacy` \| `other`). |
+| `health` | Check service status: `{ ok, checked_at }`. |
+
+Full API documentation: https://stash.cc.cd/docs · npm package: https://www.npmjs.com/package/stashcc
 
 ## Support
 
@@ -43,4 +77,4 @@ If stash.cc.cd helps you, consider supporting the developer: [donate via Penggem
 
 ## License
 
-MIT © 2026 elkaff. See [LICENSE](LICENSE).
+MIT © 2026 elkhaff. See [LICENSE](LICENSE).
