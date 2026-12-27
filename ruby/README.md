@@ -4,24 +4,20 @@ Ruby client for [stash.cc.cd](https://stash.cc.cd) — free anonymous file shari
 
 ## Install
 
-Not published to RubyGems yet — use it from source. Clone the repository and point Bundler at the local folder:
+Published to GitHub Packages as the `stashcc` gem (RubyGems.org release pending). GitHub Packages requires authentication with a GitHub token that has `read:packages`:
 
 ```bash
-git clone https://github.com/elkhaff/stash-sdk.git
+bundle config set --global https://rubygems.pkg.github.com/elkhaff USERNAME:TOKEN
 ```
 
 ```ruby
 # Gemfile
-gem "stashcc", path: "path/to/stash-sdk/ruby"
+source "https://rubygems.pkg.github.com/elkhaff" do
+  gem "stashcc", "1.0.0"
+end
 ```
 
-Or build and install the gem locally:
-
-```bash
-cd stash-sdk/ruby
-gem build stashcc.gemspec
-gem install ./stashcc-1.0.0.gem
-```
+Or use it from source: clone the repository and point Bundler at the local folder (`gem "stashcc", path: "path/to/stash-sdk/ruby"`), or build and install the gem locally (`cd stash-sdk/ruby && gem build stashcc.gemspec && gem install ./stashcc-1.0.0.gem`).
 
 ## Quick start
 

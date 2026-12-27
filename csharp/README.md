@@ -4,14 +4,19 @@ C# client for [stash.cc.cd](https://stash.cc.cd) — free anonymous file sharing
 
 ## Install
 
-Not published to NuGet yet — use it from source. Clone the repository and add a project reference:
+Published on [NuGet](https://www.nuget.org/packages/stashcc):
 
 ```bash
-git clone https://github.com/elkhaff/stash-sdk.git
-dotnet add reference path/to/stash-sdk/csharp/stashcc.csproj
+dotnet add package stashcc
 ```
 
-Or copy [`Stash.cs`](Stash.cs) straight into your own project; it is a single self-contained file.
+Also on GitHub Packages (needs a GitHub token with `read:packages`):
+
+```bash
+dotnet add package stashcc --source https://nuget.pkg.github.com/elkhaff/index.json
+```
+
+Or use it from source: clone the repository and add a project reference (`dotnet add reference path/to/stash-sdk/csharp/stashcc.csproj`), or copy [`Stash.cs`](Stash.cs) straight into your own project; it is a single self-contained file.
 
 ## Quick start
 

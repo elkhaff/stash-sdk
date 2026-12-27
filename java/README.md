@@ -6,18 +6,18 @@ Java client for [stash.cc.cd](https://stash.cc.cd) — free anonymous file shari
 
 ## Install
 
-Not published to Maven Central yet — use it from source / GitHub for now:
+Published to GitHub Packages (Maven) as `cc.stash:stashcc:1.0.0` — not on Maven Central yet. GitHub Packages requires authentication with a GitHub token that has `read:packages`.
 
-```bash
-git clone https://github.com/elkhaff/stash-sdk.git
-cd stash-sdk/java
-mvn install        # installs cc.stash:stashcc:1.0.0 into your local Maven repo
-# or: gradle build # produces build/libs/stashcc-1.0.0.jar
-```
-
-Then depend on the local artifact:
+Maven — add the repository and dependency to `pom.xml`, and a `github` server entry with your GitHub username and token to `~/.m2/settings.xml`:
 
 ```xml
+<repositories>
+    <repository>
+        <id>github</id>
+        <url>https://maven.pkg.github.com/elkhaff/stash-sdk</url>
+    </repository>
+</repositories>
+
 <dependency>
     <groupId>cc.stash</groupId>
     <artifactId>stashcc</artifactId>
@@ -25,12 +25,25 @@ Then depend on the local artifact:
 </dependency>
 ```
 
+Gradle:
+
 ```groovy
-// Gradle
+repositories {
+    maven {
+        url = uri('https://maven.pkg.github.com/elkhaff/stash-sdk')
+        credentials {
+            username = System.getenv('GITHUB_ACTOR')
+            password = System.getenv('GITHUB_TOKEN') // token with read:packages
+        }
+    }
+}
+
 dependencies {
     implementation 'cc.stash:stashcc:1.0.0'
 }
 ```
+
+Or build from source: `git clone https://github.com/elkhaff/stash-sdk.git`, then `cd stash-sdk/java && mvn install` installs the same coordinates into your local Maven repo.
 
 Or simply copy `src/main/java/cc/stash/Stash.java` into your project — it is a single file with no dependencies.
 

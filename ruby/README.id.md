@@ -4,24 +4,20 @@ Client Ruby untuk [stash.cc.cd](https://stash.cc.cd) — berbagi file anonim gra
 
 ## Instalasi
 
-Belum terbit ke RubyGems — pakai dari source. Clone repository-nya lalu arahkan Bundler ke folder lokalnya:
+Terbit di GitHub Packages sebagai gem `stashcc` (rilis RubyGems.org menyusul). GitHub Packages butuh autentikasi token GitHub dengan `read:packages`:
 
 ```bash
-git clone https://github.com/elkhaff/stash-sdk.git
+bundle config set --global https://rubygems.pkg.github.com/elkhaff USERNAME:TOKEN
 ```
 
 ```ruby
 # Gemfile
-gem "stashcc", path: "path/to/stash-sdk/ruby"
+source "https://rubygems.pkg.github.com/elkhaff" do
+  gem "stashcc", "1.0.0"
+end
 ```
 
-Atau build lalu install gem-nya secara lokal:
-
-```bash
-cd stash-sdk/ruby
-gem build stashcc.gemspec
-gem install ./stashcc-1.0.0.gem
-```
+Atau pakai dari source: clone repository-nya lalu arahkan Bundler ke folder lokalnya (`gem "stashcc", path: "path/to/stash-sdk/ruby"`), atau build lalu install gem-nya secara lokal (`cd stash-sdk/ruby && gem build stashcc.gemspec && gem install ./stashcc-1.0.0.gem`).
 
 ## Mulai cepat
 

@@ -6,23 +6,29 @@ Client Kotlin untuk [stash.cc.cd](https://stash.cc.cd) — berbagi file anonim g
 
 ## Install
 
-Belum terbit ke Maven Central — untuk sekarang pakai dari source / GitHub:
+Terbit di GitHub Packages (Maven) sebagai `cc.stash:stashcc-kotlin:1.0.0` — belum ada di Maven Central. GitHub Packages butuh autentikasi token GitHub dengan `read:packages`.
 
-```bash
-git clone https://github.com/elkhaff/stash-sdk.git
-cd stash-sdk/kotlin
-gradle build       # menghasilkan build/libs/stashcc-1.0.0.jar
-```
-
-Lalu tambahkan jar-nya ke proyekmu, mis. di Gradle (Kotlin DSL):
+Gradle (Kotlin DSL):
 
 ```kotlin
+repositories {
+    maven {
+        url = uri("https://maven.pkg.github.com/elkhaff/stash-sdk")
+        credentials {
+            username = System.getenv("GITHUB_ACTOR")
+            password = System.getenv("GITHUB_TOKEN") // token dengan read:packages
+        }
+    }
+}
+
 dependencies {
-    implementation(files("libs/stashcc-1.0.0.jar"))
+    implementation("cc.stash:stashcc-kotlin:1.0.0")
 }
 ```
 
-Atau salin saja `src/main/kotlin/cc/stash/Stash.kt` ke proyekmu — satu file, tanpa dependency eksternal. Koordinat yang disiapkan untuk rilis Maven Central nanti adalah `cc.stash:stashcc:1.0.0`.
+Pengguna Maven tambahkan repository yang sama (`https://maven.pkg.github.com/elkhaff/stash-sdk`, server id `github` di `~/.m2/settings.xml`) dan pakai `cc.stash:stashcc-kotlin:1.0.0`.
+
+Atau salin saja `src/main/kotlin/cc/stash/Stash.kt` ke proyekmu — satu file, tanpa dependency eksternal.
 
 ## Mulai cepat
 

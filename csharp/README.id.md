@@ -4,14 +4,19 @@ Client C# untuk [stash.cc.cd](https://stash.cc.cd) — berbagi file anonim grati
 
 ## Instalasi
 
-Belum terbit ke NuGet — pakai dari source. Clone repository-nya lalu tambahkan project reference:
+Terbit di [NuGet](https://www.nuget.org/packages/stashcc):
 
 ```bash
-git clone https://github.com/elkhaff/stash-sdk.git
-dotnet add reference path/to/stash-sdk/csharp/stashcc.csproj
+dotnet add package stashcc
 ```
 
-Atau salin [`Stash.cs`](Stash.cs) langsung ke proyekmu; isinya satu file mandiri.
+Juga ada di GitHub Packages (butuh token GitHub dengan `read:packages`):
+
+```bash
+dotnet add package stashcc --source https://nuget.pkg.github.com/elkhaff/index.json
+```
+
+Atau pakai dari source: clone repository-nya lalu tambahkan project reference (`dotnet add reference path/to/stash-sdk/csharp/stashcc.csproj`), atau salin [`Stash.cs`](Stash.cs) langsung ke proyekmu; isinya satu file mandiri.
 
 ## Mulai cepat
 

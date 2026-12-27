@@ -4,9 +4,13 @@
 
 Client Rust untuk [stash.cc.cd](https://stash.cc.cd) (ureq + serde_json). Upload biasa; enkripsi password client-side hanya di SDK JavaScript.
 
+Terbit di [crates.io](https://crates.io/crates/stashcc):
+
 ```bash
 cargo add stashcc
 ```
+
+Atau di `Cargo.toml`: `stashcc = "1.0.0"`.
 
 ```rust
 use std::path::Path;

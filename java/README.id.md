@@ -6,18 +6,18 @@ Client Java untuk [stash.cc.cd](https://stash.cc.cd) — berbagi file anonim gra
 
 ## Install
 
-Belum terbit ke Maven Central — untuk sekarang pakai dari source / GitHub:
+Terbit di GitHub Packages (Maven) sebagai `cc.stash:stashcc:1.0.0` — belum ada di Maven Central. GitHub Packages butuh autentikasi token GitHub dengan `read:packages`.
 
-```bash
-git clone https://github.com/elkhaff/stash-sdk.git
-cd stash-sdk/java
-mvn install        # memasang cc.stash:stashcc:1.0.0 ke repo Maven lokalmu
-# atau: gradle build # menghasilkan build/libs/stashcc-1.0.0.jar
-```
-
-Lalu pakai artifact lokalnya:
+Maven — tambahkan repository dan dependency ke `pom.xml`, dan entri server `github` berisi username GitHub dan tokenmu ke `~/.m2/settings.xml`:
 
 ```xml
+<repositories>
+    <repository>
+        <id>github</id>
+        <url>https://maven.pkg.github.com/elkhaff/stash-sdk</url>
+    </repository>
+</repositories>
+
 <dependency>
     <groupId>cc.stash</groupId>
     <artifactId>stashcc</artifactId>
@@ -25,12 +25,25 @@ Lalu pakai artifact lokalnya:
 </dependency>
 ```
 
+Gradle:
+
 ```groovy
-// Gradle
+repositories {
+    maven {
+        url = uri('https://maven.pkg.github.com/elkhaff/stash-sdk')
+        credentials {
+            username = System.getenv('GITHUB_ACTOR')
+            password = System.getenv('GITHUB_TOKEN') // token dengan read:packages
+        }
+    }
+}
+
 dependencies {
     implementation 'cc.stash:stashcc:1.0.0'
 }
 ```
+
+Atau build dari source: `git clone https://github.com/elkhaff/stash-sdk.git`, lalu `cd stash-sdk/java && mvn install` memasang koordinat yang sama ke repo Maven lokalmu.
 
 Atau salin saja `src/main/java/cc/stash/Stash.java` ke proyekmu — satu file, tanpa dependency.
 

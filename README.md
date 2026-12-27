@@ -23,15 +23,15 @@ Official multi-language SDKs for **[stash.cc.cd](https://stash.cc.cd)** — free
 <!-- smoke-status:start -->
 | Language | Folder | Install | Status |
 | --- | --- | --- | --- |
-| JavaScript (Node.js, Bun, browser) | [`javascript/`](javascript/) | `npm install stashcc` · `bun add stashcc` | ✅ Published on npm, smoke test passed |
+| JavaScript (Node.js, Bun, browser) | [`javascript/`](javascript/) | `npm install stashcc` · `bun add stashcc` (also GitHub Packages `@elkhaff/stashcc`) | ✅ Published on npm, smoke test passed |
 | Python | [`python/`](python/) | From source (PyPI release pending) | ✅ Smoke test passed |
 | PHP | [`php/`](php/) | From source (Packagist release pending) | ✅ Smoke test passed |
 | Go | [`go/`](go/) | `go get github.com/elkhaff/stash-sdk/go` | ✅ Smoke test passed |
-| Rust | [`rust/`](rust/) | From source (crates.io release pending) | ✅ Smoke test passed |
-| Java | [`java/`](java/) | From source (Maven Central release pending) | ✅ Smoke test passed |
-| Kotlin | [`kotlin/`](kotlin/) | From source (Maven Central release pending) | ✅ Smoke test passed |
-| C# | [`csharp/`](csharp/) | From source (NuGet release pending) | ✅ Smoke test passed |
-| Ruby | [`ruby/`](ruby/) | From source (RubyGems release pending) | ✅ Smoke test passed |
+| Rust | [`rust/`](rust/) | `cargo add stashcc` (crates.io) | ✅ Smoke test passed |
+| Java | [`java/`](java/) | GitHub Packages (Maven) `cc.stash:stashcc:1.0.0` | ✅ Smoke test passed |
+| Kotlin | [`kotlin/`](kotlin/) | GitHub Packages (Maven) `cc.stash:stashcc-kotlin:1.0.0` | ✅ Smoke test passed |
+| C# | [`csharp/`](csharp/) | `dotnet add package stashcc` (NuGet, also GitHub Packages) | ✅ Smoke test passed |
+| Ruby | [`ruby/`](ruby/) | GitHub Packages gem `stashcc` (RubyGems.org release pending) | ✅ Smoke test passed |
 | Dart | [`dart/`](dart/) | From source (pub.dev release pending) | ✅ Smoke test passed |
 | Swift | [`swift/`](swift/) | SwiftPM from this GitHub repository | ✅ Smoke test passed |
 | C++ | [`cpp/`](cpp/) | From source (CMake / FetchContent) | ✅ Smoke test passed |
