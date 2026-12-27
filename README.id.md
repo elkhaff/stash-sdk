@@ -2,6 +2,8 @@
 
 [English](README.md) · **Bahasa Indonesia**
 
+[![Smoke tests](https://github.com/elkhaff/stash-sdk/actions/workflows/test.yml/badge.svg)](https://github.com/elkhaff/stash-sdk/actions/workflows/test.yml)
+
 SDK resmi multi-bahasa untuk **[stash.cc.cd](https://stash.cc.cd)** — berbagi file sementara secara anonim dan gratis, tanpa daftar dan tanpa API key. Upload file sampai 50 MB, dapat tautan pendek yang bisa kedaluwarsa, atur batas unduhan, gabungkan file jadi album, lalu hapus atau perpanjang masa berlakunya dengan token pemilik.
 
 > Repo ini hanya berisi client SDK. Source layanan web stash.cc.cd bersifat private.
@@ -18,6 +20,7 @@ SDK resmi multi-bahasa untuk **[stash.cc.cd](https://stash.cc.cd)** — berbagi 
 
 ## Bahasa
 
+<!-- smoke-status:start -->
 | Bahasa | Folder | Install | Status |
 | --- | --- | --- | --- |
 | JavaScript (Node.js, Bun, browser) | [`javascript/`](javascript/) | `npm install stashcc` · `bun add stashcc` | ✅ Terbit di npm, teruji runtime |
@@ -33,8 +36,13 @@ SDK resmi multi-bahasa untuk **[stash.cc.cd](https://stash.cc.cd)** — berbagi 
 | Swift | [`swift/`](swift/) | SwiftPM dari repo GitHub ini | ⚠️ Belum teruji compile |
 | C++ | [`cpp/`](cpp/) | Dari source (CMake / FetchContent) | ⚠️ Belum teruji compile |
 | Elixir | [`elixir/`](elixir/) | Git dependency (rilis Hex menyusul) | ⚠️ Belum teruji compile |
+<!-- smoke-status:end -->
 
 Setiap folder punya README sendiri berbahasa Inggris dulu, lalu Indonesia (`README.id.md`), berisi cara install, quick start, dan API lengkap bahasa itu.
+
+## Smoke test
+
+Setiap client bahasa punya smoke test (cek health, upload file teks kecil expiry 5 menit, download balik, hapus) yang jalan di GitHub Actions setiap push: [`.github/workflows/test.yml`](.github/workflows/test.yml). Kolom Status di atas diperbarui otomatis oleh workflow itu — ✅ kalau smoke test bahasa itu lulus, ❌ kalau gagal — dan hanya di-commit saat statusnya benar-benar berubah.
 
 ## Quick start (JavaScript)
 

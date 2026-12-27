@@ -14,6 +14,7 @@ let package = Package(
         .library(name: "Stashcc", targets: ["Stashcc"])
     ],
     targets: [
-        .target(name: "Stashcc")
+        .target(name: "Stashcc"),
+        .executableTarget(name: "Smoke", dependencies: ["Stashcc"], path: "Smoke")
     ]
 )

@@ -158,7 +158,7 @@ try {
 
 - Website: [stash.cc.cd](https://stash.cc.cd)
 - API docs: [stash.cc.cd/docs](https://stash.cc.cd/docs)
-- Source: [github.com/elkhaff/stash](https://github.com/elkhaff/stash/tree/main/sdk)
+- Source: [github.com/elkhaff/stash-sdk](https://github.com/elkhaff/stash-sdk/tree/main/javascript)
 
 MIT © 2026 elkhaff
 
