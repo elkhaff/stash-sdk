@@ -27,13 +27,13 @@ Official multi-language SDKs for **[stash.cc.cd](https://stash.cc.cd)** — free
 | Python | [`python/`](python/) | From source (PyPI release pending) | ✅ Smoke test passed |
 | PHP | [`php/`](php/) | From source (Packagist release pending) | ✅ Smoke test passed |
 | Go | [`go/`](go/) | `go get github.com/elkhaff/stash-sdk/go` | ✅ Smoke test passed |
-| Rust | [`rust/`](rust/) | From source (crates.io release pending) | ✅ Smoke test passed |
+| Rust | [`rust/`](rust/) | From source (crates.io release pending) | ❌ Smoke test failing |
 | Java | [`java/`](java/) | From source (Maven Central release pending) | ✅ Smoke test passed |
 | Kotlin | [`kotlin/`](kotlin/) | From source (Maven Central release pending) | ✅ Smoke test passed |
-| C# | [`csharp/`](csharp/) | From source (NuGet release pending) | ✅ Smoke test passed |
+| C# | [`csharp/`](csharp/) | From source (NuGet release pending) | ❌ Smoke test failing |
 | Ruby | [`ruby/`](ruby/) | From source (RubyGems release pending) | ✅ Smoke test passed |
 | Dart | [`dart/`](dart/) | From source (pub.dev release pending) | ✅ Smoke test passed |
-| Swift | [`swift/`](swift/) | SwiftPM from this GitHub repository | ✅ Smoke test passed |
+| Swift | [`swift/`](swift/) | SwiftPM from this GitHub repository | ❌ Smoke test failing |
 | C++ | [`cpp/`](cpp/) | From source (CMake / FetchContent) | ✅ Smoke test passed |
 | Elixir | [`elixir/`](elixir/) | Git dependency (Hex release pending) | ✅ Smoke test passed |
 <!-- smoke-status:end -->
