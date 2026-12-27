@@ -22,6 +22,8 @@ Official JavaScript SDK for [stash.cc.cd](https://stash.cc.cd) — free, anonymo
 npm install stashcc
 ```
 
+Also on GitHub Packages: `npm install @elkhaff/stashcc --registry=https://npm.pkg.github.com` (needs a GitHub token with `read:packages`).
+
 ## Quick start
 
 CommonJS:

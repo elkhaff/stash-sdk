@@ -10,6 +10,8 @@ Buat upload & download file ke [stash.cc.cd](https://stash.cc.cd) langsung dari 
 npm install stashcc
 ```
 
+Juga ada di GitHub Packages: `npm install @elkhaff/stashcc --registry=https://npm.pkg.github.com` (butuh token GitHub dengan `read:packages`).
+
 ## Upload
 
 ```js
