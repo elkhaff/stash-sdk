@@ -27,7 +27,7 @@ SDK resmi multi-bahasa untuk **[stash.cc.cd](https://stash.cc.cd)** — berbagi 
 | Python | [`python/`](python/) | Dari source (rilis PyPI menyusul) | ✅ Smoke test lulus |
 | PHP | [`php/`](php/) | Dari source (rilis Packagist menyusul) | ✅ Smoke test lulus |
 | Go | [`go/`](go/) | `go get github.com/elkhaff/stash-sdk/go` | ✅ Smoke test lulus |
-| Rust | [`rust/`](rust/) | Dari source (rilis crates.io menyusul) | ✅ Smoke test lulus |
+| Rust | [`rust/`](rust/) | Dari source (rilis crates.io menyusul) | ❌ Smoke test gagal |
 | Java | [`java/`](java/) | Dari source (rilis Maven Central menyusul) | ✅ Smoke test lulus |
 | Kotlin | [`kotlin/`](kotlin/) | Dari source (rilis Maven Central menyusul) | ✅ Smoke test lulus |
 | C# | [`csharp/`](csharp/) | Dari source (rilis NuGet menyusul) | ✅ Smoke test lulus |
