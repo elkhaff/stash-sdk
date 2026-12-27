@@ -45,7 +45,7 @@ jobs:
           - language: dart
             os: ubuntu-latest
           - language: swift
-            os: ubuntu-latest
+            os: ubuntu-24.04
           - language: cpp
             os: ubuntu-latest
           - language: elixir
