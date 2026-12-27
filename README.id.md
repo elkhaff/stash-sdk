@@ -27,7 +27,7 @@ SDK resmi multi-bahasa untuk **[stash.cc.cd](https://stash.cc.cd)** — berbagi 
 | Python | [`python/`](python/) | Dari source (rilis PyPI menyusul) | ✅ Smoke test lulus |
 | PHP | [`php/`](php/) | Dari source (rilis Packagist menyusul) | ✅ Smoke test lulus |
 | Go | [`go/`](go/) | `go get github.com/elkhaff/stash-sdk/go` | ✅ Smoke test lulus |
-| Rust | [`rust/`](rust/) | `cargo add stashcc` (crates.io) | ❌ Smoke test gagal |
+| Rust | [`rust/`](rust/) | `cargo add stashcc` (crates.io) | ✅ Smoke test lulus |
 | Java | [`java/`](java/) | GitHub Packages (Maven) `cc.stash:stashcc:1.0.0` | ✅ Smoke test lulus |
 | Kotlin | [`kotlin/`](kotlin/) | GitHub Packages (Maven) `cc.stash:stashcc-kotlin:1.0.0` | ✅ Smoke test lulus |
 | C# | [`csharp/`](csharp/) | `dotnet add package stashcc` (NuGet, juga GitHub Packages) | ✅ Smoke test lulus |
