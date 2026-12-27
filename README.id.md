@@ -25,13 +25,13 @@ SDK resmi multi-bahasa untuk **[stash.cc.cd](https://stash.cc.cd)** — berbagi 
 | --- | --- | --- | --- |
 | JavaScript (Node.js, Bun, browser) | [`javascript/`](javascript/) | `npm install stashcc` · `bun add stashcc` | ✅ Terbit di npm, smoke test lulus |
 | Python | [`python/`](python/) | Dari source (rilis PyPI menyusul) | ✅ Smoke test lulus |
-| PHP | [`php/`](php/) | Dari source (rilis Packagist menyusul) | ❌ Smoke test gagal |
+| PHP | [`php/`](php/) | Dari source (rilis Packagist menyusul) | ✅ Smoke test lulus |
 | Go | [`go/`](go/) | `go get github.com/elkhaff/stash-sdk/go` | ✅ Smoke test lulus |
 | Rust | [`rust/`](rust/) | Dari source (rilis crates.io menyusul) | ❌ Smoke test gagal |
-| Java | [`java/`](java/) | Dari source (rilis Maven Central menyusul) | ❌ Smoke test gagal |
-| Kotlin | [`kotlin/`](kotlin/) | Dari source (rilis Maven Central menyusul) | ❌ Smoke test gagal |
-| C# | [`csharp/`](csharp/) | Dari source (rilis NuGet menyusul) | ❌ Smoke test gagal |
-| Ruby | [`ruby/`](ruby/) | Dari source (rilis RubyGems menyusul) | ❌ Smoke test gagal |
+| Java | [`java/`](java/) | Dari source (rilis Maven Central menyusul) | ✅ Smoke test lulus |
+| Kotlin | [`kotlin/`](kotlin/) | Dari source (rilis Maven Central menyusul) | ✅ Smoke test lulus |
+| C# | [`csharp/`](csharp/) | Dari source (rilis NuGet menyusul) | ✅ Smoke test lulus |
+| Ruby | [`ruby/`](ruby/) | Dari source (rilis RubyGems menyusul) | ✅ Smoke test lulus |
 | Dart | [`dart/`](dart/) | Dari source (rilis pub.dev menyusul) | ✅ Smoke test lulus |
 | Swift | [`swift/`](swift/) | SwiftPM dari repo GitHub ini | ✅ Smoke test lulus |
 | C++ | [`cpp/`](cpp/) | Dari source (CMake / FetchContent) | ✅ Smoke test lulus |
