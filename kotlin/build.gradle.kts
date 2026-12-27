@@ -4,6 +4,7 @@
 
 plugins {
     kotlin("jvm") version "2.0.21"
+    `maven-publish`
 }
 
 group = "cc.stash"
@@ -31,5 +32,41 @@ tasks.jar {
             "Implementation-Version" to project.version,
             "Implementation-Vendor" to "elkhaff"
         )
+    }
+}
+
+// Publish ke GitHub Packages sebagai cc.stash:stashcc-kotlin (beda artifact
+// dari Java cc.stash:stashcc biar koordinat Maven tidak bentrok).
+// Publishes to GitHub Packages as cc.stash:stashcc-kotlin (distinct artifact
+// from Java's cc.stash:stashcc so Maven coordinates do not collide).
+publishing {
+    publications {
+        create<MavenPublication>("maven") {
+            groupId = "cc.stash"
+            artifactId = "stashcc-kotlin"
+            version = project.version.toString()
+            from(components["java"])
+            pom {
+                name.set("stashcc-kotlin")
+                description.set(project.description)
+                url.set("https://github.com/elkhaff/stash-sdk/tree/main/kotlin")
+                licenses {
+                    license {
+                        name.set("MIT License")
+                        url.set("https://opensource.org/licenses/MIT")
+                    }
+                }
+            }
+        }
+    }
+    repositories {
+        maven {
+            name = "GitHubPackages"
+            url = uri("https://maven.pkg.github.com/elkhaff/stash-sdk")
+            credentials {
+                username = System.getenv("GITHUB_ACTOR")
+                password = System.getenv("GITHUB_TOKEN")
+            }
+        }
     }
 }
