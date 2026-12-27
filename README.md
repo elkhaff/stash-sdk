@@ -33,7 +33,7 @@ Official multi-language SDKs for **[stash.cc.cd](https://stash.cc.cd)** — free
 | C# | [`csharp/`](csharp/) | From source (NuGet release pending) | ✅ Smoke test passed |
 | Ruby | [`ruby/`](ruby/) | From source (RubyGems release pending) | ✅ Smoke test passed |
 | Dart | [`dart/`](dart/) | From source (pub.dev release pending) | ✅ Smoke test passed |
-| Swift | [`swift/`](swift/) | SwiftPM from this GitHub repository | ✅ Smoke test passed |
+| Swift | [`swift/`](swift/) | SwiftPM from this GitHub repository | ❌ Smoke test failing |
 | C++ | [`cpp/`](cpp/) | From source (CMake / FetchContent) | ✅ Smoke test passed |
 | Elixir | [`elixir/`](elixir/) | Git dependency (Hex release pending) | ✅ Smoke test passed |
 <!-- smoke-status:end -->

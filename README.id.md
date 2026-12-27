@@ -33,7 +33,7 @@ SDK resmi multi-bahasa untuk **[stash.cc.cd](https://stash.cc.cd)** — berbagi 
 | C# | [`csharp/`](csharp/) | Dari source (rilis NuGet menyusul) | ✅ Smoke test lulus |
 | Ruby | [`ruby/`](ruby/) | Dari source (rilis RubyGems menyusul) | ✅ Smoke test lulus |
 | Dart | [`dart/`](dart/) | Dari source (rilis pub.dev menyusul) | ✅ Smoke test lulus |
-| Swift | [`swift/`](swift/) | SwiftPM dari repo GitHub ini | ✅ Smoke test lulus |
+| Swift | [`swift/`](swift/) | SwiftPM dari repo GitHub ini | ❌ Smoke test gagal |
 | C++ | [`cpp/`](cpp/) | Dari source (CMake / FetchContent) | ✅ Smoke test lulus |
 | Elixir | [`elixir/`](elixir/) | Git dependency (rilis Hex menyusul) | ✅ Smoke test lulus |
 <!-- smoke-status:end -->
